@@ -1,0 +1,49 @@
+
+<form (ngSubmit)="guardarJugador()" #form="ngForm" class="w-100">
+  <div class="row g-4">
+    <div class="col-12 col-md-4">
+      <label class="form-label">Foto del jugador</label>
+      <input type="file" class="form-control" (change)="procesarImagen($event)" accept="image/*" />
+    </div>
+    
+    <!-- Vista previa (opcional) -->
+    <div class="col-12 col-md-8" *ngIf="jugador.foto">
+      <label class="form-label">Vista previa</label><br />
+      <img [src]="jugador.foto" alt="Foto del jugador" class="img-thumbnail" width="150" />
+    </div>
+    
+    <div class="col-12 col-md-4">
+      <label class="form-label">Cédula</label>
+      <input type="text" class="form-control" [(ngModel)]="jugador.cedula" name="nombre" required />
+    </div>
+    <div class="col-12 col-md-4">
+      <label class="form-label">Nombre</label>
+      <input type="text" class="form-control" [(ngModel)]="jugador.nombre" name="nombre" required />
+    </div>
+    <div class="col-12 col-md-4">
+      <label class="form-label">Apellido</label>
+      <input type="text" class="form-control" [(ngModel)]="jugador.apellido" name="apellido" required />
+    </div>
+    <div class="col-12 col-md-4">
+      <label class="form-label">Fecha de nacimiento</label>
+      <input type="date" class="form-control" [(ngModel)]="jugador.fechaNacimiento" name="fechaNacimiento" required />
+    </div>
+    <div class="col-12 col-md-4">
+      <label class="form-label">Ranking Nacional</label>
+      <input type="number" class="form-control" [(ngModel)]="jugador.rankingNacional" name="rankingNacional" required />
+    </div>
+    <div class="col-12 col-md-4">
+      <label class="form-label">Género</label>
+      <select class="form-select" [(ngModel)]="jugador.genero" name="genero" required>
+        <option value="" disabled selected>Seleccionar</option>
+        <option value="M">Masculino</option>
+        <option value="F">Femenino</option>
+        <option value="Otro">Otro</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="mt-4 text-end">
+    <button type="submit" class="btn btn-success px-4">Guardar</button>
+  </div>
+</form>

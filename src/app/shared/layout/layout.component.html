@@ -1,0 +1,44 @@
+<div class="d-flex">
+    <!-- Sidebar -->
+    <div class="p-3 text-white sidebar">
+      <div class="d-flex align-items-center mb-4">
+        <span style="font-size: 1.5rem;">🎱</span>
+        <span class="ms-2 fw-bold">Jugadores</span>
+      </div>
+  
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2">
+          <a class="nav-link text-white" routerLink="/inicio" routerLinkActive="active-link">🏠 Inicio</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" routerLink="/listar-jugadores" routerLinkActive="active-link">📋 Jugadores</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" routerLink="/listar-torneos" routerLinkActive="active-link">📋 Torneos</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" routerLink="/listar-grupos" routerLinkActive="active-link">📋 Grupos</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" routerLink="/listar-llaves" routerLinkActive="active-link">📋 Llaves</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" routerLink="/vista-llaves" routerLinkActive="active-link">📋 Vista llaves</a>
+        </li>
+      </ul>
+    </div>
+  
+    <!-- Main Content -->
+    <main class="flex-grow-1 p-4 content">
+      <div class="container-fluid p-4">
+        <div class="card shadow-sm">
+          <div class="card-header text-white" style="background-color: #4da3ff;">
+            <h5 class="mb-0">🎱 {{titulo}}</h5>
+          </div>
+          <div class="card-body">
+      <router-outlet></router-outlet>
+      </div>
+      </div>  
+      </div>
+    </main>
+  </div>  

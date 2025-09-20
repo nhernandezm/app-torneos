@@ -1,0 +1,8 @@
+<div class="acciones mb-3 flex justify-end space-x-2">
+    <button *ngFor="let accion of acciones"
+            [ngClass]="accion.class || 'btn btn-primary'"
+            (click)="accion.callback(accion)">
+      <i *ngIf="accion.icon" [class]="accion.icon"></i>
+      {{ accion.label }}
+    </button>
+  </div>  

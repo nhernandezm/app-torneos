@@ -1,0 +1,9 @@
+
+<app-botonera-header [acciones]="acciones"></app-botonera-header>
+<app-tabla
+  [data]="jugadores"
+  [columnas]="columnas"
+  [mostrarAcciones]="true"
+  [onEditar]="editar.bind(this)"
+  [onEliminar]="editar.bind(this)">
+</app-tabla>

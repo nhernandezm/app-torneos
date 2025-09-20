@@ -1,0 +1,82 @@
+<div class="row g-4">
+    <div class="col-12 col-md-4">
+        <label class="form-label">Torneos</label>
+        <select class="form-select" (change)="obtenerListaGrupos()" [(ngModel)]="filter.id_torneo" name="genero" required>
+        <option value="0" disabled selected>Seleccionar</option>
+        <option *ngFor="let fila of torneos" value="{{fila.id}}">{{fila.nombre}}</option>
+        </select>
+    </div>
+
+    <div class="col-12 col-md-4">
+        <label class="form-label">Grupos</label>
+        <select class="form-select" [(ngModel)]="filter.id_grupo" name="genero">
+        <option value="0" disabled selected>Seleccionar</option>
+        <option *ngFor="let fila of grupos" value="{{fila.id}}">{{fila.nombre}}</option>
+        </select>
+    </div>
+
+    <div class="col-12 col-md-4">
+        <br>
+        <button type="button" (click)="crearDiagrama()" class="btn btn-success px-4">ver</button>
+    </div>
+</div>
+
+<div class="row g-4">
+    <table>
+        <tr>
+            <td *ngFor="let ronda of llavesPorRonda">
+                <ng-container *ngFor="let grupo of ronda.grupollaves">
+                <table> 
+                        <tr>
+                            <td>
+                                <fieldset class="grupo-fieldset">
+                                    <legend>Ronda {{ronda.ronda}} {{grupo.nombreGrupo}}</legend>
+                                
+                                <b *ngIf="grupo.llavesGrupoPerdedores.length > 0">Ganadores</b>
+                                <ng-container *ngFor="let llave of grupo.llavesGrupoGanadores">
+                                    <div class="match-pill" (click)="abrirActualizarMarcador(llave.idEncuentros,llave.nombreEquipoVisitante,llave.nombreEquipoLocal)">
+                                      <span class="team" [ngClass]="{'winner': llave.idEquipoLocal === llave.idEquipoGanador}">
+                                        {{ llave.nombreEquipoLocal }} ({{llave.puntosLocal}})
+                                      </span>
+                                      <span class="vs">VS</span>
+                                      <span class="team" [ngClass]="{'winner': llave.idEquipoVisitante === llave.idEquipoGanador}">
+                                        {{ llave.nombreEquipoVisitante }} ({{llave.puntosVisitante}})
+                                      </span>
+                                    </div>
+                                </ng-container>                                
+                                
+                                <b *ngIf="grupo.llavesGrupoPerdedores.length > 0">Perdedores</b>
+                                <div *ngFor="let llave of grupo.llavesGrupoPerdedores">
+                                    <div class="match-pill" (click)="abrirActualizarMarcador(llave.idEncuentros,llave.nombreEquipoVisitante,llave.nombreEquipoLocal)">
+                                        <span class="team" [ngClass]="{'winner': llave.idEquipoLocal === llave.idEquipoGanador}">
+                                        {{ llave.nombreEquipoLocal }} ({{llave.puntosLocal}})
+                                        </span>
+                                        <span class="vs">VS</span>
+                                        <span class="team" [ngClass]="{'winner': llave.idEquipoVisitante === llave.idEquipoGanador}">
+                                        {{ llave.nombreEquipoVisitante }} ({{llave.puntosVisitante}})
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <b *ngIf="grupo.llavesGrupoFinalista.length > 0">Finalistas</b>
+                                <ng-container *ngFor="let llave of grupo.llavesGrupoFinalista">
+                                    <div class="match-pill">
+                                      <div class="team" ngClass="winner">
+                                        {{ llave.nombreEquipoLocal }}
+                                      </div>
+                                    </div>
+                                    <div class="match-pill">
+                                        <div class="team" ngClass="winner">
+                                          {{ llave.nombreEquipoVisitante }}
+                                        </div>
+                                      </div>
+                                </ng-container>
+                            </fieldset>
+                            </td>                        
+                        </tr>                                    
+                </table>
+            </ng-container>    
+            </td>
+        </tr>
+    </table>
+</div>

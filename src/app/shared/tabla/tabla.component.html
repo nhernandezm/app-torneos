@@ -1,0 +1,32 @@
+<table class="table table-bordered table-hover mt-3">
+    <thead class="table-light">
+      <tr>
+        <th *ngFor="let col of columnas">{{ col.label }}</th>
+        <th *ngIf="mostrarAcciones">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let fila of data">
+        <td *ngFor="let col of columnas">
+          <!-- Formateo según tipo -->
+          <ng-container [ngSwitch]="col.tipo">
+            <span *ngSwitchCase="'fecha'">{{ fila[col.key] | date:'shortDate' }}</span>
+            <span *ngSwitchCase="'numero'">{{ fila[col.key] }}</span>
+            <span *ngSwitchCase="'booleano'">{{ fila[col.key] ? 'Sí' : 'No' }}</span>
+            <span *ngSwitchDefault>{{ fila[col.key] }}</span>
+            <img *ngSwitchCase="'imagen'" [src]="fila[col.key]" width="60" height="60" class="rounded" alt="Foto" />
+          </ng-container>
+        </td>
+        <td *ngIf="mostrarAcciones">
+          <button *ngIf="onEditar" class="btn btn-sm btn-warning me-1" (click)="onEditar.bind(fila)">Editar</button>
+          <button *ngIf="onEliminar" class="btn btn-sm btn-danger" (click)="onEliminar.bind(fila)">Eliminar</button>
+          <button *ngFor="let accion of accionesAdicionales"
+                  [ngClass]="accion.class || 'btn btn-primary'"
+                  (click)="accion.callback(fila)">
+            <i *ngIf="accion.icon" [class]="accion.icon"></i>
+            {{ accion.label }}
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>  

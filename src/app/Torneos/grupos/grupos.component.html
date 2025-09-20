@@ -1,0 +1,30 @@
+<div class="row g-4">
+    <div class="col-12 col-md-4">
+        <label class="form-label">Torneos</label>
+        <select class="form-select" (change)="obtenerGruposTorneo()" [(ngModel)]="filter.idTorneo" name="genero" required>
+        <option value="0" disabled selected>Seleccionar</option>
+        <option *ngFor="let fila of torneos" value="{{fila.id}}">{{fila.nombre}}</option>
+        </select>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div *ngFor="let filaGrupo of gruposEquipos" class="col-12 col-md-6">
+        <div class="grupo-card">
+            <h3 class="grupo-title">{{filaGrupo.nombreGrupo}}</h3>
+            <table class="grupo-table">
+              <thead>
+                <tr>
+                  <th>Equipo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let filaGrupoEquipo of filaGrupo.grupos">
+                  <td>{{filaGrupoEquipo.nombreEquipo}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div> 
+    </div>
+             
+</div>

@@ -1,0 +1,39 @@
+
+<form (ngSubmit)="actualizarJugador()" #form="ngForm">
+  <div class="row g-3">
+    <div class="col-md-4">
+      <label>Nombre</label>
+      <input type="text" class="form-control" [(ngModel)]="jugador.nombre" name="nombre" required />
+    </div>
+    <div class="col-md-4">
+      <label>Apellido</label>
+      <input type="text" class="form-control" [(ngModel)]="jugador.apellido" name="apellido" required />
+    </div>
+    <div class="col-md-4">
+      <label>Fecha de nacimiento</label>
+      <input type="date" class="form-control" [(ngModel)]="jugador.fechaNacimiento" name="fecha_nacimiento" required />
+    </div>
+    <div class="col-md-4">
+      <label>Nacionalidad</label>
+      <input type="text" class="form-control" [(ngModel)]="jugador.rankingNacional" name="nacionalidad" required />
+    </div>
+    <div class="col-md-4">
+      <label>Género</label>
+      <select class="form-select" [(ngModel)]="jugador.genero" name="genero" required>
+        <option value="" disabled>Seleccionar</option>
+        <option value="masculino">Masculino</option>
+        <option value="femenino">Femenino</option>
+        <option value="otro">Otro</option>
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label>Foto</label>
+      <input type="file" class="form-control" (change)="procesarImagen($event)" accept="image/*" />
+      <img *ngIf="jugador.foto" [src]="jugador.foto" class="img-thumbnail mt-2" width="100" />
+    </div>
+  </div>
+
+  <div class="mt-4 text-end">
+    <button type="submit" class="btn btn-success px-4">Actualizar</button>
+  </div>
+</form>  
