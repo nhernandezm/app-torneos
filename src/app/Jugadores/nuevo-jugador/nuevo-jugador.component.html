@@ -13,15 +13,15 @@
     </div>
     
     <div class="col-12 col-md-4">
-      <label class="form-label">Cédula</label>
+      <label class="form-label">Cédula*</label>
       <input type="text" class="form-control" [(ngModel)]="jugador.cedula" name="nombre" required />
     </div>
     <div class="col-12 col-md-4">
-      <label class="form-label">Nombre</label>
+      <label class="form-label">Nombre*</label>
       <input type="text" class="form-control" [(ngModel)]="jugador.nombre" name="nombre" required />
     </div>
     <div class="col-12 col-md-4">
-      <label class="form-label">Apellido</label>
+      <label class="form-label">Apellido*</label>
       <input type="text" class="form-control" [(ngModel)]="jugador.apellido" name="apellido" required />
     </div>
     <div class="col-12 col-md-4">
@@ -33,7 +33,7 @@
       <input type="number" class="form-control" [(ngModel)]="jugador.rankingNacional" name="rankingNacional" required />
     </div>
     <div class="col-12 col-md-4">
-      <label class="form-label">Género</label>
+      <label class="form-label">Género*</label>
       <select class="form-select" [(ngModel)]="jugador.genero" name="genero" required>
         <option value="" disabled selected>Seleccionar</option>
         <option value="M">Masculino</option>
@@ -43,7 +43,7 @@
     </div>
   </div>
 
-  <div class="mt-4 text-end">
-    <button type="submit" class="btn btn-success px-4">Guardar</button>
+  <div class="col-12">
+      <app-botonera-footer [botones]="botones"></app-botonera-footer>
   </div>
 </form>

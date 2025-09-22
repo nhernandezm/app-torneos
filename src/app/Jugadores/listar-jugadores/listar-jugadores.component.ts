@@ -28,6 +28,14 @@ export class ListarJugadoresComponent implements OnInit {
     callback: () => this.router.navigate(['/registrar-jugador'])
   }];
 
+  accionesPorFila: ButtonAccion[] = [{
+    label: 'Editar',
+    class: 'btn btn-success',
+    callback:(data)=>{
+      this.editar(data.id)
+    }
+  }];
+
   jugadores: Jugador[] = [];
   columnas: ColumnaConfig[] = [
     { key: 'foto', label: 'Foto', tipo: 'imagen' }, 
@@ -43,16 +51,12 @@ export class ListarJugadoresComponent implements OnInit {
   ngOnInit(): void {
     this.api.get<Jugador[]>('jugadores')
       .subscribe(data => {
-        this.jugadores = data.map(j => ({
-          ...j,
-          fecha_nacimiento: new Date(j.fechaNacimiento).toISOString(),
-          fecha_registro: j.fechaRegistro ? new Date(j.fechaRegistro).toISOString() : ''
-        }));
+        this.jugadores = data;
       });
   }
 
-  editar(jugador: any) {
-    this.router.navigate(['/editar-jugador', jugador.id]);
+  editar(idJugador: number) {
+    this.router.navigate(['/editar-jugador',idJugador ]);
   }
 
   eliminar(jugador: any) {

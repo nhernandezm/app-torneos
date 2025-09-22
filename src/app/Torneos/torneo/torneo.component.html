@@ -1,12 +1,12 @@
 <form (ngSubmit)="guardarTorneo()" #form="ngForm" class="row g-3">
 
     <div class="col-12 col-md-6">
-      <label class="form-label">Nombre del torneo</label>
+      <label class="form-label">Nombre del torneo*</label>
       <input type="text" class="form-control" [(ngModel)]="torneo.nombre" name="nombre" required />
     </div>
 
     <div class="col-12 col-md-6">
-      <label class="form-label">Tipo</label>
+      <label class="form-label">Tipo*</label>
       <select class="form-select" [(ngModel)]="torneo.idTipoTorneo" name="genero" required>
       <option value="0" disabled selected>Seleccionar</option>
       <option *ngFor="let fila of tiposTorneo" value="{{fila.id}}">{{fila.nombre}}</option>
@@ -14,7 +14,7 @@
   </div>
 
     <div class="col-12 col-md-6">
-      <label class="form-label">Fecha inicio</label>
+      <label class="form-label">Fecha inicio*</label>
       <input type="date" class="form-control" [(ngModel)]="torneo.fechaInicio" name="fechaInicio" required />
     </div>
 

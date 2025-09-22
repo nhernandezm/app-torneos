@@ -45,9 +45,15 @@ export class TorneoComponent {
   }
 
   guardarTorneo() {
+    if(this.torneo.nombre == null || this.torneo.nombre == "" || this.torneo.fechaInicio == null || this.torneo.fechaInicio == "" || this.torneo.idTipoTorneo == null || this.torneo.idTipoTorneo == 0){
+      alert('Debe diligenciar el formulario');
+      return;
+    }
+    
     this.api.post('torneos', this.torneo).subscribe({
       next: () => {
         alert('Torneo guardado');
+        window.history.back();
       }
     });
   }
@@ -61,6 +67,6 @@ export class TorneoComponent {
   }
 
   cancelar() {
-    alert('Cancelando...');
+     window.history.back();
   }
 }

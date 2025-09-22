@@ -53,6 +53,7 @@
     padding: 15px;
     margin: 20px 0;
     background: #f9f9f9; /* color de fondo suave */
+    width: 400px;   /* ancho fijo */
   }
   
   .grupo-fieldset legend {
