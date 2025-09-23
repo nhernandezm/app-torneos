@@ -35,7 +35,8 @@ export class TorneoComponent {
     idTipoTorneo:0,
     descripcion:'',
     fechaInicio:'',
-    nombreTipoTorneo:''
+    nombreTipoTorneo:'',
+    principal:false
   };
 
   constructor(private api: ApiService, private router: Router) {}

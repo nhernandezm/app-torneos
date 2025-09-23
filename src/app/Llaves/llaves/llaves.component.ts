@@ -8,6 +8,8 @@ import { LlavesService } from '../../services/llaves.service';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ActualizarMarcadorComponent } from '../actualizar-marcador/actualizar-marcador.component';
 import { ButtonAccion } from '../../models/buttonAccion.model';
+import { TorneoService } from '../../services/torneo.service';
+import { Torneo } from '../../models/torneo.model';
 
 @Component({
   selector: 'app-llaves',
@@ -20,7 +22,9 @@ import { ButtonAccion } from '../../models/buttonAccion.model';
   styleUrl: './llaves.component.css'
 })
 export class LlavesComponent {
-
+  filter = {idTorneo:0};
+  torneos:Torneo[] = [];
+  
   accionesPorFila: ButtonAccion[] = [{
       label: 'Actualizar macador',
       class: 'btn btn-success',
@@ -40,14 +44,26 @@ export class LlavesComponent {
       { key: 'nivelRonda', label: 'Ronda', tipo: 'texto' }
     ];
 
-    constructor(private llaveService: LlavesService,private dialog: MatDialog) {}
+    constructor(private llaveService: LlavesService,private torneoService:TorneoService,private dialog: MatDialog) {}
 
     ngOnInit(): void {
-        this.obtenerListaLlaves();
+        this.obtenerListaTorneos();
     }
 
+    obtenerListaTorneos(){
+      this.torneoService.obtenerListaTorneos()
+        .subscribe(data => {
+          this.torneos = data;
+          let torneoPrincipal = data.filter(t => t.principal);
+          if(torneoPrincipal.length > 0){
+            this.filter.idTorneo = torneoPrincipal[0].id ?? 0;
+            this.obtenerListaLlaves();
+          }          
+        });
+    }
+    
     obtenerListaLlaves(){
-        this.llaveService.obtenerLlaves()
+        this.llaveService.obtenerLlavesPorTroneo(this.filter.idTorneo)
           .subscribe(data => {
             this.llaves = data.map(j => ({
               ...j,

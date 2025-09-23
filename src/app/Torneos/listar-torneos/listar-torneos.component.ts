@@ -22,15 +22,26 @@ export class ListarTorneosComponent {
     callback: () => this.router.navigate(['/registrar-torneo'])
   }];
 
-  accionesPorFila: ButtonAccion[] = [{
-    label: 'Generar llaves',
-    class: 'btn btn-success',
-    callback:(data)=>{
-      this.generarLlaves(data as Torneo)
-    }
-  }];
+  accionesPorFila: ButtonAccion[] = 
+  [
+      {
+        label: 'Generar llaves',
+        class: 'btn btn-success',
+        callback:(data)=>{
+          this.generarLlaves(data as Torneo)
+        }
+      },
+      {
+        label: 'Principal',
+        class: 'btn btn-success',
+        callback:(data)=>{
+          this.marcarComoPrincipal(data as Torneo)
+        }
+      }
+  ];
 
   columnas: ColumnaConfig[] = [
+    { key: 'principal', label: 'Principal', tipo: 'booleano' },
     { key: 'nombre', label: 'Nombre', tipo: 'texto' },
     { key: 'descripcion', label: 'Descripción', tipo: 'texto' },
     { key: 'nombreTipoTorneo', label: 'Tipo', tipo: 'texto' },
@@ -67,7 +78,6 @@ export class ListarTorneosComponent {
   generarLlaves(torneo: Torneo) {   
     console.log(torneo);
     this.llaveService.generarLlavesAutomatico(torneo).then((llaves)=>{
-      console.log('***llaves***', llaves);
       this.llaveService.guardarLlaves(llaves).subscribe({
         next: () => {
           alert('llaves guardado');
@@ -75,5 +85,12 @@ export class ListarTorneosComponent {
       });
       ;
     });    
+  }
+
+  marcarComoPrincipal(torneo: Torneo) {   
+    this.api.put<Torneo[]>('torneos/marcar-principal/' + torneo.id,{})
+      .subscribe(data => {
+        alert('Registro actualizado.');
+      });  
   }
 }

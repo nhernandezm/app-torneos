@@ -33,6 +33,11 @@ export class GruposComponent {
       this.api.get<Torneo[]>('torneos')
         .subscribe(data => {
           this.torneos = data;
+          let torneoPrincipal = data.filter(t => t.principal);
+          if(torneoPrincipal.length > 0){
+            this.filter.idTorneo = torneoPrincipal[0].id ?? 0;
+            this.obtenerGruposTorneo();
+          }          
         });
     }
 

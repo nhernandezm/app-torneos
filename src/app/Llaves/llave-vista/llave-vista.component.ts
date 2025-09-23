@@ -34,8 +34,7 @@ export interface TorneoRondas {
 })
 export class LlaveVistaComponent {
   filter = {
-    id_torneo:0,
-    id_grupo:0
+    id_torneo:0
   }
 
   torneos:Torneo[] = [];
@@ -53,6 +52,11 @@ export class LlaveVistaComponent {
     this.api.get<Torneo[]>('torneos')
       .subscribe(data => {
         this.torneos = data;
+        let torneoPrincipal = data.filter(t => t.principal);
+        if(torneoPrincipal.length > 0){
+          this.filter.id_torneo = torneoPrincipal[0].id ?? 0;
+          this.obtenerListaLlaves();
+        }   
       });
   }
 

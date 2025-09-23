@@ -1,3 +1,12 @@
+<div class="row g-4">
+    <div class="col-12 col-md-4">
+        <label class="form-label">Torneos</label>
+        <select class="form-select" (change)="obtenerListaLlaves()" [(ngModel)]="filter.idTorneo" name="genero" required>
+        <option value="0" disabled selected>Seleccionar</option>
+        <option *ngFor="let fila of torneos" value="{{fila.id}}">{{fila.nombre}}</option>
+        </select>
+    </div>
+</div>
 
 <app-tabla
   [data]="llaves"

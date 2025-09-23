@@ -2,6 +2,11 @@
     width: 220px;
     height: 100vh;
     background-color: #4da3ff;
+    flex-shrink: 0;        /* no se reduce */
+    height: 100vh;         /* ocupa toda la pantalla */
+    position: fixed;       /* 👈 queda quieto */
+    left: 0;
+    top: 0;
   }
   
   .nav-link {
@@ -23,5 +28,8 @@
   
   .content {
     background-color: #f8f9fa;
-    min-height: 100vh;
+    margin-left: 220px;    /* mismo ancho que el sidebar */
+    flex: 1;
+    height: 100vh;
+    padding: 20px;
   }  

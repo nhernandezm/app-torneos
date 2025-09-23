@@ -8,14 +8,6 @@
     </div>
 
     <div class="col-12 col-md-4">
-        <label class="form-label">Grupos</label>
-        <select class="form-select" [(ngModel)]="filter.id_grupo" name="genero">
-        <option value="0" disabled selected>Seleccionar</option>
-        <option *ngFor="let fila of grupos" value="{{fila.id}}">{{fila.nombre}}</option>
-        </select>
-    </div>
-
-    <div class="col-12 col-md-4">
         <br>
         <button type="button" (click)="crearDiagrama()" class="btn btn-success px-4">ver</button>
     </div>

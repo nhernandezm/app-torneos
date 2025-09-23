@@ -5,5 +5,6 @@ export interface Torneo {
     fechaInicio: string;
     idTipoTorneo: number;
     nombreTipoTorneo:string;
+    principal:boolean;
     fechaRegistro?: string; // ISO string con fecha y hora
 }
