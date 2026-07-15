@@ -62,7 +62,7 @@ export class NuevoJugadorComponent {
     if(this.jugador.fechaNacimiento == ""){
       this.jugador.fechaNacimiento = undefined;
     }
-    this.http.post('http://localhost:3000/api/jugadores', this.jugador).subscribe({
+    this.http.post('http://localhost:3001/api/jugadores', this.jugador).subscribe({
       next: () => {
         alert('Jugador guardado');
         this.jugador = { nombreCompleto:'', cedula:'', nombre: '', apellido: '', fechaNacimiento: undefined, rankingNacional: 0, genero: '',foto: '' };

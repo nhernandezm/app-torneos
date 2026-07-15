@@ -1,0 +1,73 @@
+.group {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 30px;
+  border: 1px solid #dbeafe;
+}
+
+.group h2 {
+  color: #2f80ed;
+  margin-bottom: 15px;
+}
+
+/* TABLA */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.table th {
+  background: #2f80ed;
+  color: white;
+  padding: 10px;
+  font-size: 14px;
+}
+
+.table td {
+  padding: 8px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
+
+/* TOP CLASIFICADOS */
+.table tbody tr:nth-child(1),
+.table tbody tr:nth-child(2) {
+  background: rgba(47,128,237,0.1);
+  font-weight: bold;
+}
+
+/* PARTIDOS */
+.matches {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.match {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, #2f80ed, #56ccf2);
+  padding: 10px 15px;
+  border-radius: 999px;
+  color: white;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.player span {
+  background: rgba(255,255,255,0.2);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.vs {
+  font-weight: bold;
+  opacity: 0.8;
+}

@@ -9,6 +9,8 @@ import { ListarTorneosComponent } from './Torneos/listar-torneos/listar-torneos.
 import { LlavesComponent } from './Llaves/llaves/llaves.component';
 import { GruposComponent } from './Torneos/grupos/grupos.component';
 import { LlaveVistaComponent } from './Llaves/llave-vista/llave-vista.component';
+import { BracketComponent } from './bracket/bracket.component';
+import { GroupComponent } from './grupos/group.component';
 
 export const routes: Routes = [
     {
@@ -24,7 +26,9 @@ export const routes: Routes = [
             { path: 'registrar-torneo', component: TorneoComponent, data: { titulo: 'Nuevo torneo' } },
             { path: 'listar-llaves', component: LlavesComponent, data: { titulo: 'Llaves' } },
             { path: 'vista-llaves', component: LlaveVistaComponent, data: { titulo: 'Vista Llaves' } },
-            { path: 'listar-grupos', component: GruposComponent, data: { titulo: 'Grupos' } }
+            { path: 'listar-grupos', component: GruposComponent, data: { titulo: 'Grupos' } },
+            { path: 'vista-llaves-Bracket', component: BracketComponent, data: { titulo: 'Bracket' } },
+            { path: 'grupos', component: GroupComponent, data: { titulo: 'Grupos' } },
         ] 
     }
 ];

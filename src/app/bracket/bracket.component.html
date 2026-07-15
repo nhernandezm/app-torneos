@@ -1,0 +1,32 @@
+<div class="bracket">
+
+  <div class="round" *ngFor="let round of rounds">
+    <h2>{{ round.name }}</h2>
+
+    <div class="match" *ngFor="let match of round.matches">
+
+      <div 
+        class="player"
+        [class.winner]="match.winnerId === match.player1.id"
+        [class.active]="isActive(match.player1.id)"
+        (click)="selectPlayer(match.player1.id)"
+      >
+        <div class="name">{{ match.player1.name }}</div>
+        <span>{{ match.score1 ?? '-' }}</span>
+      </div>
+
+      <div 
+        class="player"
+        [class.winner]="match.winnerId === match.player2.id"
+        [class.active]="isActive(match.player2.id)"
+        (click)="selectPlayer(match.player2.id)"
+      >
+        {{ match.player2.name }}
+        <span>{{ match.score2 ?? '-' }}</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

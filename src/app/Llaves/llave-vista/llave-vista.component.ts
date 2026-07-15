@@ -15,7 +15,8 @@ export interface GrupoLlaves {
   nombreGrupo:string;
   llavesGrupoGanadores: LlaveDetalle[],
   llavesGrupoPerdedores: LlaveDetalle[],
-  llavesGrupoFinalista: LlaveDetalle[]
+  llavesGrupoFinalista: LlaveDetalle[],
+  llavesGrupoPerdedorGanador : LlaveDetalle[]
 }
 
 export interface TorneoRondas {
@@ -101,6 +102,7 @@ export class LlaveVistaComponent {
               idGrupo:llavesPorRonda[j].idGrupo,
               llavesGrupoGanadores : gruposRonda.filter(l => l.tipoRonda == 'Normal' || l.tipoRonda == 'Ganadores'),
               llavesGrupoPerdedores: gruposRonda.filter(l => l.tipoRonda == 'Perdedores'),
+              llavesGrupoPerdedorGanador: gruposRonda.filter(l => l.tipoRonda == 'Perdedore2'),
               llavesGrupoFinalista: gruposRonda.filter(l => l.tipoRonda == 'Final'),
               nombreGrupo : llavesPorRonda[j].nombreGrupo
             });

@@ -46,7 +46,7 @@ export class EditarJugadorComponent implements OnInit {
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
-      this.http.get<Jugador>(`http://localhost:3000/api/jugadores/${id}`)
+      this.http.get<Jugador>(`http://localhost:3001/api/jugadores/${id}`)
         .subscribe(data => {
           this.jugador = data;
         });
@@ -66,7 +66,7 @@ export class EditarJugadorComponent implements OnInit {
     }
 
     const id = this.route.snapshot.paramMap.get('id');
-    this.http.put(`http://localhost:3000/api/jugadores/${id}`, this.jugador)
+    this.http.put(`http://localhost:3001/api/jugadores/${id}`, this.jugador)
       .subscribe(() => {
         alert('Jugador actualizado correctamente');
         window.history.back();

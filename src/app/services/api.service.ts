@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class ApiService {
 
-  private baseUrl = 'http://localhost:3000/api'; // cambia por tu URL base
+  private baseUrl = 'http://localhost:3001/api'; // cambia por tu URL base
 
   constructor(private http: HttpClient) {}
 

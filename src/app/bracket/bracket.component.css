@@ -1,0 +1,77 @@
+.bracket {
+  display: flex;
+  gap: 60px;
+  padding: 30px;
+  overflow-x: auto;
+  background: #f5f7fb;
+}
+
+/* RONDAS */
+.round {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 40px;
+}
+
+.round h2 {
+  text-align: center;
+  color: #2f80ed;
+  font-weight: 600;
+}
+
+/* MATCH CARD */
+.match {
+  background: white;
+  border-radius: 12px;
+  padding: 10px;
+  width: 220px;
+  border: 1px solid #dbeafe;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* JUGADORES */
+.player {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  margin: 6px 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.2s;
+  
+  background: linear-gradient(90deg, #2f80ed, #56ccf2);
+  color: white;
+  font-weight: 500;
+}
+
+/* EFECTO HOVER */
+.player:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px rgba(47,128,237,0.4);
+}
+
+/* GANADOR */
+.player.winner {
+  color: #ffd700;
+  font-weight: bold;
+}
+
+/* SCORE */
+.player span {
+  background: rgba(255,255,255,0.2);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+/* ACTIVO (seleccionado) */
+.player.active {
+  outline: 2px solid #ffd700;
+}
+
+/* ATENUADO */
+.bracket:has(.player.active) .player:not(.active) {
+  opacity: 0.4;
+}

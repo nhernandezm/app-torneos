@@ -1,0 +1,47 @@
+<div class="group" *ngFor="let group of groups">
+
+  <h2>{{ group.name }}</h2>
+
+  <!-- TABLA -->
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Jugador</th>
+        <th>PJ</th>
+        <th>PG</th>
+        <th>PP</th>
+        <th>PTS</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let player of group.players">
+        <td>{{ player.name }}</td>
+        <td>{{ player.pj }}</td>
+        <td>{{ player.pg }}</td>
+        <td>{{ player.pp }}</td>
+        <td>{{ player.pts }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- PARTIDOS -->
+  <div class="matches">
+    <div class="match" *ngFor="let match of group.matches">
+
+      <div class="player">
+        {{ match.player1 }}
+        <span>{{ match.score1 ?? '-' }}</span>
+      </div>
+
+      <div class="vs">VS</div>
+
+      <div class="player">
+        {{ match.player2 }}
+        <span>{{ match.score2 ?? '-' }}</span>
+      </div>
+
+    </div>
+  </div>
+
+</div>

@@ -50,6 +50,22 @@
                                     </div>
                                 </div>
 
+
+                                <b *ngIf="grupo.llavesGrupoPerdedorGanador.length > 0">Ganador vs Perdedor</b>
+                                <div *ngFor="let llave of grupo.llavesGrupoPerdedorGanador">
+                                    <div class="match-pill" (click)="abrirActualizarMarcador(llave.idEncuentros,llave.nombreEquipoVisitante,llave.nombreEquipoLocal)">
+                                                                               
+                                        <span class="team" [ngClass]="{'winner': llave.idEquipoVisitante === llave.idEquipoGanador}">
+                                        {{ llave.nombreEquipoVisitante }} ({{llave.puntosVisitante}})
+                                        </span>
+                                        <span class="vs">VS</span>
+
+                                        <span class="team" [ngClass]="{'winner': llave.idEquipoLocal === llave.idEquipoGanador}">
+                                        {{ llave.nombreEquipoLocal }} ({{llave.puntosLocal}})
+                                        </span>
+                                    </div>
+                                </div>
+
                                 <b *ngIf="grupo.llavesGrupoFinalista.length > 0">Finalistas</b>
                                 <ng-container *ngFor="let llave of grupo.llavesGrupoFinalista">
                                     <div class="match-pill">
