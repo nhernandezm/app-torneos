@@ -8,6 +8,8 @@ import { LlaveDetalle } from '../../models/LlaveDetalle.model';
 import { LlavesService } from '../../services/llaves.service';
 import { MatDialog } from '@angular/material/dialog';
 import { ActualizarMarcadorComponent } from '../actualizar-marcador/actualizar-marcador.component';
+import { ClasificadosService } from '../../services/clasificados.service';
+import { Clasificado } from '../../models/clasificado.model';
 
 
 export interface GrupoLlaves {
@@ -42,12 +44,13 @@ export class LlaveVistaComponent {
   grupos:Grupo[] = [];
   llaves: LlaveDetalle[] = [];
   llavesPorRonda: TorneoRondas[] = [];
+  clasificados: Clasificado[] = [];
 
   ngOnInit(): void {
     this.obtenerListaTorneos();
   }
   
-  constructor(private api: ApiService,private llaveService: LlavesService,private dialog: MatDialog) {}  
+  constructor(private api: ApiService,private llaveService: LlavesService,private dialog: MatDialog, private clasificadosService: ClasificadosService) {}  
 
   obtenerListaTorneos(){
     this.api.get<Torneo[]>('torneos')
@@ -84,6 +87,8 @@ export class LlaveVistaComponent {
 
         this.agruparLlavesPorRonda(this.llaves);
       });
+
+      this.obtenerListaClasificados();
   }
   
   agruparLlavesPorRonda(llaves:LlaveDetalle[]){
@@ -153,5 +158,12 @@ export class LlaveVistaComponent {
         }
       });
       
+    }
+
+    obtenerListaClasificados(){
+      this.clasificadosService.getClasificadoPorTorneo(this.filter.id_torneo)
+        .subscribe(data => {
+          this.clasificados = data;
+        });
     }
 }

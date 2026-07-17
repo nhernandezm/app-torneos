@@ -85,6 +85,23 @@
                 </table>
             </ng-container>    
             </td>
+
+            <td *ngIf="clasificados.length > 0">
+                <fieldset class="grupo-fieldset">
+                                    <legend>Clasificados</legend>
+                    <table>
+                        <tr *ngFor="let clasificado of clasificados">
+                            <td>                                
+                                <div class="match-pill">
+                                    <div class="team" ngClass="winner">
+                                        {{ clasificado.nombreGrupo }} - {{ clasificado.nombreEquipo }} - {{ clasificado.promedio }}
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </fieldset>
+            </td>
         </tr>
     </table>
 </div>
